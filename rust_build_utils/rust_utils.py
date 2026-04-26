@@ -316,8 +316,10 @@ def _build_packages(
             "build",
             "--verbose",
             "-Z",
-            # Keep the standard build-std set and add panic_abort.
-            "build-std=core,alloc,std,proc_macro,panic_abort",
+            # "build-std",
+            "build-std=std,panic_abort",
+            "-Z",
+            "build-std-features=panic_immediate_abort",
             "--target",
             config.rust_target,
         ]
