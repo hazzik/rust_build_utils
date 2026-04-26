@@ -309,13 +309,15 @@ def _build_packages(
         or config.rust_target == "mipsel-unknown-linux-musl"
         or config.rust_target == "mips-unknown-linux-musl"
     ):
+        # Include panic_abort in build-std so panic=abort works on these targets.
         args = [
             "cargo",
             f"+nightly-{RUST_NIGHTLY_VERSION}",
             "build",
             "--verbose",
             "-Z",
-            "build-std",
+            # Keep the standard build-std set and add panic_abort.
+            "build-std=core,alloc,std,proc_macro,panic_abort",
             "--target",
             config.rust_target,
         ]
